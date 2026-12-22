@@ -1,4 +1,4 @@
-import { RotateCcw, ThermometerSnowflake, Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import type { OptionLetter, QuizQuestion } from '../game/types';
 import { getDisplayedOptions, getHealthStatusLabel } from '../game/rules';
 
@@ -7,7 +7,6 @@ interface QuizHUDProps {
   questionNumber: number;
   totalQuestions: number;
   health: number;
-  outdoorTempC: number;
   knowledgeScore?: number;
   selectedLetter: OptionLetter | null;
   lockedWrongLetters: OptionLetter[];
@@ -18,7 +17,6 @@ interface QuizHUDProps {
   onSelectOption: (letter: OptionLetter) => void;
   onToggleMute: () => void;
   onToggleOrbit: () => void;
-  onResetCamera: () => void;
 }
 
 export function QuizHUD({
@@ -26,7 +24,6 @@ export function QuizHUD({
   questionNumber,
   totalQuestions,
   health,
-  outdoorTempC,
   knowledgeScore = 0,
   selectedLetter,
   lockedWrongLetters,
@@ -37,7 +34,6 @@ export function QuizHUD({
   onSelectOption,
   onToggleMute,
   onToggleOrbit,
-  onResetCamera,
 }: QuizHUDProps) {
   const displayedOptions = getDisplayedOptions(question, optionOrder);
   const healthBarColor =
@@ -48,21 +44,6 @@ export function QuizHUD({
       {/* TOP STATUS BAR: compact frosted perimeter HUD */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="glass-panel pointer-events-auto flex flex-wrap items-center gap-2.5 sm:gap-3.5 px-3 py-1.5 rounded-xl border border-white/25 shadow-lg">
-          {/* Outdoor Temperature */}
-          <div className="flex items-center gap-1.5">
-            <ThermometerSnowflake className="w-4 h-4 text-sky-300 shrink-0" aria-hidden="true" />
-            <div>
-              <div className="text-[10px] font-medium text-sky-100/90 leading-none">
-                Rét hại
-              </div>
-              <div className="text-base font-extrabold text-white tabular-nums leading-tight">
-                {outdoorTempC}°C
-              </div>
-            </div>
-          </div>
-
-          <div className="h-7 w-px bg-white/20 hidden sm:block" aria-hidden="true" />
-
           {/* Health / Warmth Bar */}
           <div className="min-w-[120px] sm:min-w-[148px]">
             <div className="flex items-baseline justify-between gap-2 mb-0.5">
@@ -135,16 +116,6 @@ export function QuizHUD({
             aria-label={freeOrbit ? 'Quay về góc câu hỏi' : 'Xoay tự do 360 độ'}
           >
             {freeOrbit ? 'Góc 360°' : 'Xoay 360°'}
-          </button>
-          <button
-            type="button"
-            onClick={onResetCamera}
-            tabIndex={-1}
-            className="p-2 rounded-lg text-slate-100 hover:bg-white/12 transition cursor-pointer"
-            aria-label="Đưa camera về vị trí khu vực câu hỏi"
-            title="Căn lại góc nhìn"
-          >
-            <RotateCcw className="w-4 h-4" />
           </button>
           <button
             type="button"

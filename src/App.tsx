@@ -188,12 +188,6 @@ export default function App() {
     });
   }, []);
 
-  const handleResetCamera = useCallback(() => {
-    const qZone = QUIZ_QUESTIONS[gameState.currentQuestionIndex].zoneId;
-    setGameState((prev) => ({ ...prev, freeOrbit: false, activeZone: qZone }));
-    setCameraRequestNonce((n) => n + 1);
-  }, [gameState.currentQuestionIndex]);
-
   const handleUserOrbitStart = useCallback(() => {
     setGameState((prev) => (prev.freeOrbit ? prev : { ...prev, freeOrbit: true }));
   }, []);
@@ -259,7 +253,6 @@ export default function App() {
           questionNumber={gameState.currentQuestionIndex + 1}
           totalQuestions={QUIZ_QUESTIONS.length}
           health={gameState.health}
-          outdoorTempC={gameState.outdoorTempC}
           knowledgeScore={gameState.knowledgeScore}
           selectedLetter={gameState.selectedOptionLetter}
           lockedWrongLetters={gameState.lockedWrongLetters}
@@ -270,7 +263,6 @@ export default function App() {
           onSelectOption={handleSelectOption}
           onToggleMute={handleToggleMute}
           onToggleOrbit={handleToggleOrbit}
-          onResetCamera={handleResetCamera}
         />
       )}
 

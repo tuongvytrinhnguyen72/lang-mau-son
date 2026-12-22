@@ -1,0 +1,6 @@
+{
+  "name": "Mùa Đông Mẫu Sơn: Vượt Qua Rét Hại (<7°C)",
+  "description": "Trò chơi nhập vai giáo dục 3D tương tác tại khu nhà trình tường 550 m² trên đỉnh Mẫu Sơn (Lạng Sơn), giúp học sinh học cách bảo vệ sức khỏe, sưởi ấm an toàn và che chắn cho vật nuôi, cây trồng trong đợt rét hại dưới 7°C.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
